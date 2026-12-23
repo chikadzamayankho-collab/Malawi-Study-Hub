@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b52">
+<meta name="description" content="Malawi Study Hub — Education for Every Malawian.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Malawi Study Hub</title>
+<style>
+:root{--navy:#102b52;--blue:#1d5da8;--gold:#f0b94b;--ink:#172334;--muted:#65758a;--bg:#f2f5fa;--white:#fff;--line:#e1e8f0;--green:#18794e;--red:#b33a3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:650}
+header{background:linear-gradient(130deg,#102b52,#1c5795);color:#fff;padding:17px max(16px,calc((100vw - 1050px)/2)) 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.5px}.brand b{color:var(--gold)}
+.header-actions{display:flex;gap:8px}.outline{background:#ffffff18;color:white;border:1px solid #ffffff55}
+.hero{padding:27px 0 8px;max-width:680px}.eyebrow{color:#f6d58f;font-size:11px;font-weight:800;letter-spacing:1.5px}.hero h1{font-size:clamp(27px,6vw,40px);line-height:1.12;margin:8px 0}.hero p{color:#e0eafa;margin:0}
+main{max-width:1050px;margin:auto;padding:18px 15px 52px}.nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}.nav button{white-space:nowrap;background:#e6edf6;color:#29415f}.nav button.active{background:var(--navy);color:white}
+.view{display:none}.view.active{display:block}.section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:20px 0 12px}.section-title h2{font-size:20px;margin:0}.muted{color:var(--muted);font-size:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;min-height:104px;color:var(--ink)}.tile:hover,.tile.selected{border-color:#7ea6d5;background:#f5f9ff}.tile .ico{font-size:24px}.tile strong{display:block;margin-top:5px}.tile small{display:block;color:var(--muted);margin-top:2px}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1d5da81a}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf0f7;color:var(--navy)}.success{background:#e5f4ec;color:var(--green)}.danger{background:#faeaea;color:var(--red)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.pill{display:inline-block;background:#edf2f8;color:#42556d;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700}
+.progress{height:9px;background:#e9eef5;border-radius:99px;overflow:hidden;margin:9px 0}.progress>i{display:block;height:100%;background:var(--green);width:0}
+.lesson{border-top:1px solid var(--line);padding:13px 0}.lesson:first-child{border-top:0}.lesson h3{font-size:16px;margin:0 0 4px}.lesson p{margin:0;color:var(--muted);font-size:14px}
+.question{padding:13px 0;border-top:1px solid var(--line)}.question:first-child{border:0}.option{display:block;border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0;cursor:pointer}.option input{margin-right:8px}
+.notice{background:#fff8e8;border:1px solid #f0dfb4;color:#70531c;padding:12px;border-radius:12px;font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f4f7fb;border-radius:12px;padding:12px}.stat strong{font-size:22px;display:block}.stat small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.layout>section{min-width:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand">MALAWI <b>STUDY HUB</b></div>
+  <div class="header-actions"><button class="outline" id="langBtn">Chichewa</button></div>
+ </div>
+ <div class="hero">
+  <div class="eyebrow" id="eyebrow">LEARN • GROW • ACHIEVE</div>
+  <h1 id="heroTitle">Education for Every Malawian.</h1>
+  <p id="heroSub">A learning platform built for Malawi, from early learning to higher education.</p>
+ </div>
+</header>
+<main>
+ <nav class="nav" aria-label="Main navigation">
+  <button class="active" data-view="home" id="navHome">Home</button>
+  <button data-view="learn" id="navLearn">Learn</button>
+  <button data-view="practice" id="navPractice">Practice</button>
+  <button data-view="progress" id="navProgress">My progress</button>
+  <button data-view="about" id="navAbout">About</button>
+ </nav>
+
+ <section class="view active" id="view-home">
+  <div class="section-title"><h2 id="welcome">Welcome to Malawi Study Hub</h2><span class="muted" id="deviceSave">Saved on this device</span></div>
+  <div class="panel">
+   <div class="row between"><strong id="overallLabel">Your learning activity</strong><span class="pill" id="doneLabel">0 completed</span></div>
+   <div class="progress"><i id="homeBar"></i></div>
+   <div class="statgrid">
+    <div class="stat"><strong id="statDone">0</strong><small id="statLessons">Lessons completed</small></div>
+    <div class="stat"><strong id="statQuiz">0</strong><small id="statQuizzes">Quizzes attempted</small></div>
+    <div class="stat"><strong id="statSaved">0</strong><small id="statSavedLabel">Saved lessons</small></div>
+   </div>
+  </div>
+  <div class="section-title"><h2 id="choosePath">Choose your education pathway</h2></div>
+  <div class="grid" id="pathways">
+   <button class="tile pathway selected" data-path="Primary"><span class="ico">📘</span><strong>Primary education</strong><small>Early learning and primary</small></button>
+   <button class="tile pathway" data-path="Secondary"><span class="ico">🎓</span><strong>Secondary education</strong><small>Secondary school</small></button>
+   <button class="tile pathway" data-path="TEVET"><span class="ico">🛠️</span><strong>Technical & vocational</strong><small>Skills and trades</small></button>
+   <button class="tile pathway" data-path="Higher"><span class="ico">🏛️</span><strong>Higher education</strong><small>Colleges and universities</small></button>
+  </div>
+  <div class="notice" style="margin-top:14px"><strong id="prototypeStatus">Content status:</strong> <span id="statusText">This build contains demonstration lessons. They are not presented as officially approved Malawi syllabus content.</span></div>
+ </section>
+
+ <section class="view" id="view-learn">
+  <div class="section-title"><h2 id="learnHeading">Explore learning</h2><span class="pill" id="selectedPath">Primary education</span></div>
+  <div class="layout">
+   <section class="panel">
+    <label for="levelSelect" id="levelLabel"><strong>Choose your level</strong></label>
+    <select class="field" id="levelSelect" style="margin:7px 0 13px"></select>
+    <label for="search" id="searchLabel"><strong>Search lessons</strong></label>
+    <input class="field" id="search" placeholder="Search by subject or lesson..." style="margin:7px 0 13px">
+    <div id="subjectGrid" class="grid"></div>
+   </section>
+   <section class="panel">
+    <div class="row between"><h3 id="materialsHeading" style="margin:0">Learning materials</h3><span class="muted" id="subjectChosen">Mathematics</span></div>
+    <div id="lessonList"></div>
+   </section>
+  </div>
+ </section>
+
+ <section class="view" id="view-practice">
+  <div class="section-title"><h2 id="practiceHeading">Practice and assessment</h2></div>
+  <div class="panel">
+   <p id="practiceIntro">Try a short sample quiz. Your score will be saved on this device.</p>
+   <div class="row"><span class="pill">Demonstration quiz</span><span class="pill">3 questions</span></div>
+   <form id="quizForm">
+    <div id="quizQuestions"></div>
+    <button class="primary" type="submit" id="submitQuiz">Submit answers</button>
+   </form>
+   <div id="quizResult" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section class="view" id="view-progress">
+  <div class="section-title"><h2 id="progressHeading">My learning progress</h2></div>
+  <div class="panel">
+   <div class="statgrid">
+    <div class="stat"><strong id="pDone">0</strong><small>Lessons completed</small></div>
+    <div class="stat"><strong id="pQuiz">0</strong><small>Quizzes attempted</small></div>
+    <div class="stat"><strong id="pBest">—</strong><small>Best quiz score</small></div>
+   </div>
+   <h3 id="completedHeading">Completed lessons</h3><div id="completedList"></div>
+   <h3 id="savedHeading">Saved lessons</h3><div id="savedList"></div>
+   <button class="secondary" id="exportBtn">Export my progress</button>
+  </div>
+ </section>
+
+ <section class="view" id="view-about">
+  <div class="section-title"><h2 id="aboutHeading">About the project</h2></div>
+  <div class="panel">
+   <h3>Malawi Study Hub 🇲🇼</h3>
+   <p id="aboutMission">A national digital learning platform designed specifically for learners in Malawi.</p>
+   <p><strong>Mission:</strong> Education for Every Malawian.</p>
+   <p id="aboutScope">Designed to support primary, secondary, technical and vocational, college and university learning.</p>
+   <div class="notice" id="aboutNotice">This is a functional front-end prototype. Student accounts, cloud synchronization, teacher/admin accounts and a verified national curriculum content library require the next backend and content-development stages.</div>
+  </div>
+ </section>
+</main>
+<footer>Malawi Study Hub · Prototype v0.2 · Built for Malawi</footer>
+<script>
+const DBKEY="msh_v02_state";
+const initial={completed:[],saved:[],quizScores:[]};
+let state;try{state={...initial,...JSON.parse(localStorage.getItem(DBKEY)||"{}")}}catch(e){state={...initial}}
+let language="en",pathway="Primary",level="Standard 1",subject="Mathematics";
+const levels={Primary:["P-Class","Standard 1","Standard 2","Standard 3","Standard 4","Standard 5","Standard 6","Standard 7","Standard 8"],Secondary:["Form 1","Form 2","Form 3","Form 4","Form 5","Form 6"],TEVET:["Foundation","Certificate","Diploma","Advanced Diploma"],Higher:["Certificate","Diploma","Bachelor's degree","Postgraduate Diploma","Master's degree","Doctoral degree"]};
+const subjects={
+ Primary:["Literacy","Numeracy","Chichewa","English","Mathematics","Environmental Studies","Science","Social Studies","Creative Arts"],
+ Secondary:["English","Chichewa","Mathematics","Biology","Chemistry","Physics","Agriculture","Geography","History","Bible Knowledge","Life Skills","Social Studies","Computer Studies"],
+ TEVET:["Technical Mathematics","Communication Skills","Entrepreneurship","Electrical Studies","Construction Studies","Agriculture","Hospitality","Information Technology"],
+ Higher:["Education","Business","Agriculture","Engineering","Health Sciences","Law","Social Sciences","Information Technology","Natural Sciences"]
+};
+const content={
+ "Mathematics":[
+  {id:"math-place",title:"Place value and number sense",desc:"Explore how the position of a digit affects its value.",body:"A digit's place tells us its value in a number. In 352, the 3 represents 300, the 5 represents 50 and the 2 represents 2.",q:"In the number 462, what is the value of the digit 6?",opts:["6","60","600"],a:1,why:"The 6 is in the tens place, so its value is 60."},
+  {id:"math-fractions",title:"Introduction to fractions",desc:"Understand fractions as equal parts of a whole.",body:"A fraction represents equal parts of a whole. In 1/4, the denominator 4 tells us the whole is divided into four equal parts.",q:"What does the denominator in 3/5 tell us?",opts:["There are 3 parts selected","The whole is divided into 5 equal parts","There are 8 parts"],a:1,why:"The denominator tells us the total number of equal parts."}
+ ],
+ "English":[
+  {id:"eng-nouns",title:"Introduction to nouns",desc:"Identify naming words in simple sentences.",body:"A noun names a person, place, animal or thing. Examples include teacher, Malawi, goat and book.",q:"Which word is a noun?",opts:["Quickly","Teacher","Beautiful"],a:1,why:"Teacher names a person."}
+ ],
+ "Science":[
+  {id:"sci-living",title:"Living and non-living things",desc:"Compare basic characteristics of living and non-living things.",body:"Living things carry out life processes such as nutrition, growth, respiration, excretion, reproduction, sensitivity and movement.",q:"Which is a living thing?",opts:["Stone","Tree","Plastic cup"],a:1,why:"A tree is living and carries out life processes."}
+ ],
+ "Biology":[
+  {id:"bio-cells",title:"Introduction to cells",desc:"Learn why cells are described as basic units of life.",body:"A cell is the basic structural and functional unit of a living organism. Some organisms consist of one cell; others consist of many cells.",q:"What is the basic structural and functional unit of life?",opts:["Organ","Cell","Organ system"],a:1,why:"The cell is the basic unit of life."}
+ ],
+ "Chichewa":[
+  {id:"chi-mawu",title:"Mawu ndi tanthauzo lake",desc:"Kuyamba kumvetsa mawu ndi ntchito yake m'chiganizo.",body:"Mawu amagwiritsidwa ntchito popanga ziganizo ndi kufotokoza maganizo. Mwachitsanzo: mwana, sukulu, buku.",q:"Ndi liti lomwe ndi dzina?",opts:["Kuthamanga","Buku","Mwamsanga"],a:1,why:"Buku ndi dzina la chinthu."}
+ ]
+};
+const tx={
+ en:{home:"Home",learn:"Learn",practice:"Practice",progress:"My progress",about:"About",eyebrow:"LEARN • GROW • ACHIEVE",hero:"Education for Every Malawian.",sub:"A learning platform built for Malawi, from early learning to higher education.",welcome:"Welcome to Malawi Study Hub",device:"Saved on this device",activity:"Your learning activity",completed:"completed",lessons:"Lessons completed",quizzes:"Quizzes attempted",saved:"Saved lessons",path:"Choose your education pathway",learnHead:"Explore learning",level:"Choose your level",search:"Search lessons",searchPH:"Search by subject or lesson...",materials:"Learning materials",practiceHead:"Practice and assessment",practiceIntro:"Try a short sample quiz. Your score will be saved on this device.",submit:"Submit answers",progressHead:"My learning progress",completedHead:"Completed lessons",savedHead:"Saved lessons",aboutHead:"About the project",mission:"A national digital learning platform designed specifically for learners in Malawi.",scope:"Designed to support primary, secondary, technical and vocational, college and university learning.",notice:"This is a functional front-end prototype. Student accounts, cloud synchronization, teacher/admin accounts and a verified national curriculum content library require the next backend and content-development stages.",contentStatus:"Content status:",status:"This build contains demonstration lessons. They are not presented as officially approved Malawi syllabus content.",noLessons:"No demonstration lessons are available for this subject yet.",read:"Open lesson",done:"Mark complete",undone:"Completed",save:"Save lesson",unsave:"Remove saved",noCompleted:"No completed lessons yet.",noSaved:"No saved lessons yet.",export:"Export my progress",score:"Your score",correct:"correct",best:"Best quiz score",choose:"Choose an answer",savedToast:"Saved on this device.",pathways:["Primary education","Secondary education","Technical & vocational","Higher education"],subjects:["Literacy","Numeracy","Chichewa","English","Mathematics","Environmental Studies","Science","Social Studies","Creative Arts"]},
+ ny:{home:"Poyambira",learn:"Phunzirani",practice:"Yeserani",progress:"Kupita kwanga patsogolo",about:"Za pulogalamuyi",eyebrow:"PHUNZIRA • KULA • PITA PATSOGOLO",hero:"Maphunziro kwa Mwanaaliyense wa ku Malawi.",sub:"Pulogalamu yophunzirira yopangidwira Malawi, kuyambira maphunziro oyambirira mpaka ku yunivesite.",welcome:"Takulandirani ku Malawi Study Hub",device:"Zasungidwa pa chipangizochi",activity:"Zomwe mwachita pophunzira",completed:"zamalizidwa",lessons:"Maphunziro omalizidwa",quizzes:"Mayeso omwe mwayesa",saved:"Maphunziro osungidwa",path:"Sankhani njira ya maphunziro",learnHead:"Sankhani zophunzirira",level:"Sankhani kalasi kapena gawo",search:"Sakani maphunziro",searchPH:"Sakani phunziro kapena mutu...",materials:"Zophunzirira",practiceHead:"Yeserani ndi mayeso",practiceIntro:"Yesani mafunso achitsanzo. Zotsatira zidzasungidwa pa chipangizochi.",submit:"Tumizani mayankho",progressHead:"Kupita kwanga patsogolo",completedHead:"Maphunziro omalizidwa",savedHead:"Maphunziro osungidwa",aboutHead:"Za polojekitiyi",mission:"Pulogalamu ya maphunziro yopangidwira ophunzira ku Malawi.",scope:"Yopangidwa kuthandiza maphunziro a pulaimale, sekondale, luso la ntchito, makoleji ndi mayunivesite.",notice:"Ichi ndi chitsanzo chogwira ntchito pa mbali ya mawonekedwe. Maakaunti, kusunga pa intaneti ndi laibulale yovomerezeka ya maphunziro zidzafunika magawo ena a chitukuko.",contentStatus:"Mmene zophunzirira zilili:",status:"Muli maphunziro achitsanzo. Sanenedwe kuti avomerezedwa mwalamulo ngati silabasi ya Malawi.",noLessons:"Palibe maphunziro achitsanzo a phunziroli pano.",read:"Tsegulani phunziro",done:"Malizani phunziro",undone:"Lamalizidwa",save:"Sungani phunziro",unsave:"Chotsani losungidwa",noCompleted:"Palibe maphunziro omalizidwa pano.",noSaved:"Palibe maphunziro osungidwa pano.",export:"Tulutsani zomwe mwachita",score:"Zotsatira zanu",correct:"zolondola",best:"Zotsatira zabwino kwambiri",choose:"Sankhani yankho",savedToast:"Zasungidwa pa chipangizochi.",pathways:["Maphunziro a pulaimale","Maphunziro a sekondale","Luso ndi ntchito","Maphunziro apamwamba"],subjects:["Kuwerenga ndi kulemba","Kuwerenga manambala","Chichewa","Chingelezi","Masamu","Maphunziro a chilengedwe","Sayansi","Maphunziro a za anthu","Zaluso"]}
+};
+function save(){localStorage.setItem(DBKEY,JSON.stringify(state));updateStats()}
+function tr(k){return tx[language][k]||tx.en[k]||k}
+function labelPath(p){return ({Primary:language==="ny"?"Pulaimale":"Primary education",Secondary:language==="ny"?"Sekondale":"Secondary education",TEVET:language==="ny"?"Luso ndi ntchito":"Technical & vocational",Higher:language==="ny"?"Maphunziro apamwamba":"Higher education"})[p]}
+function labelSubject(s){if(language==="ny"&&s==="Mathematics")return "Masamu";if(language==="ny"&&s==="English")return "Chingelezi";if(language==="ny"&&s==="Science")return "Sayansi";if(language==="ny"&&s==="Chichewa")return "Chichewa";return s}
+function setView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+v));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===v));if(v==="progress")renderProgress();if(v==="learn")renderLearn();if(v==="home")updateStats()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.querySelectorAll(".pathway").forEach(b=>b.addEventListener("click",()=>{pathway=b.dataset.path;level=levels[pathway][0];document.querySelectorAll(".pathway").forEach(x=>x.classList.toggle("selected",x===b));renderLearn();setView("learn")}));
+function renderLearn(){
+ document.getElementById("selectedPath").textContent=labelPath(pathway);
+ const sel=document.getElementById("levelSelect");sel.innerHTML=levels[pathway].map(l=>`<option ${l===level?"selected":""}>${l}</option>`).join("");
+ sel.onchange=()=>{level=sel.value;renderLearn()};
+ const sg=document.getElementById("subjectGrid");sg.innerHTML=subjects[pathway].map((s,i)=>`<button class="tile ${subject===s?"selected":""}" data-sub="${s}"><span class="ico">${["📖","🔢","🗣️","🔬","🌱","🌍","🧮","💡"][i%8]}</span><strong>${labelSubject(s)}</strong><small>${pathway==="Higher"?"Programme subject":pathway==="TEVET"?"Skills area":"Subject area"}</small></button>`).join("");
+ sg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{subject=b.dataset.sub;renderLearn()}));
+ document.getElementById("subjectChosen").textContent=labelSubject(subject);
+ const q=document.getElementById("search").value.toLowerCase();
+ const items=content[subject]||[];
+ const filtered=items.filter(x=>(x.title+" "+x.desc).toLowerCase().includes(q));
+ const list=document.getElementById("lessonList");
+ list.innerHTML=filtered.length?filtered.map(x=>`<article class="lesson"><h3>${x.title}</h3><p>${x.desc}</p><div class="row" style="margin-top:9px"><button class="primary" data-open="${x.id}">${tr("read")}</button><button class="secondary" data-save="${x.id}">${state.saved.includes(x.id)?tr("unsave"):tr("save")}</button>${state.completed.includes(x.id)?'<span class="pill">✓ '+tr("undone")+'</span>':''}</div></article>`).join(""):`<div class="empty">${tr("noLessons")}</div>`;
+ list.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openLesson(b.dataset.open)));
+ list.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",()=>toggleSaved(b.dataset.save)));
+}
+function findLesson(id){return Object.values(content).flat().find(x=>x.id===id)}
+function openLesson(id){
+ const l=findLesson(id);if(!l)return;
+ const isDone=state.completed.includes(id);
+ const overlay=document.createElement("div");overlay.style.cssText="position:fixed;inset:0;background:#07172dcc;z-index:20;display:grid;place-items:center;padding:16px";
+ overlay.innerHTML=`<div style="background:white;border-radius:18px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:20px"><div class="row between"><span class="pill">DEMONSTRATION LESSON</span><button class="secondary" id="closeLesson">Close</button></div><h2>${l.title}</h2><p style="color:#65758a">${l.desc}</p><div style="background:#f4f7fb;border-radius:12px;padding:15px;margin:15px 0">${l.body}</div><p><strong>Remember:</strong> Read the explanation and think of an example from everyday life in Malawi.</p><button class="${isDone?"success":"primary"}" id="markLesson">${isDone?tr("undone"):tr("done")}</button></div>`;
+ document.body.appendChild(overlay);
+ overlay.querySelector("#closeLesson").onclick=()=>overlay.remove();
+ overlay.querySelector("#markLesson").onclick=()=>{state.completed=isDone?state.completed.filter(x=>x!==id):[...state.completed,id];save();overlay.remove();renderLearn()};
+}
+function toggleSaved(id){state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];save();renderLearn()}
+function updateStats(){
+ const done=state.completed.length,total=Object.values(content).flat().length;
+ document.getElementById("statDone").textContent=done;document.getElementById("statQuiz").textContent=state.quizScores.length;document.getElementById("statSaved").textContent=state.saved.length;
+ document.getElementById("doneLabel").textContent=done+" "+tr("completed");document.getElementById("homeBar").style.width=(total?Math.min(100,done/total*100):0)+"%";
+ document.getElementById("pDone").textContent=done;document.getElementById("pQuiz").textContent=state.quizScores.length;
+ const best=state.quizScores.length?Math.max(...state.quizScores.map(x=>x.score)):"—";document.getElementById("pBest").textContent=best==="—"?best:best+"%";
+}
+function renderProgress(){
+ updateStats();
+ const completed=document.getElementById("completedList"),saved=document.getElementById("savedList");
+ completed.innerHTML=state.completed.length?state.completed.map(id=>{const l=findLesson(id);return l?`<div class="lesson"><strong>${l.title}</strong><p>${l.desc}</p></div>`:""}).join(""):`<div class="empty">${tr("noCompleted")}</div>`;
+ saved.innerHTML=state.saved.length?state.saved.map(id=>{const l=findLesson(id);return l?`<div class="lesson"><strong>${l.title}</strong><p>${l.desc}</p><button class="secondary" data-unsave="${id}">${tr("unsave")}</button></div>`:""}).join(""):`<div class="empty">${tr("noSaved")}</div>`;
+ saved.querySelectorAll("[data-unsave]").forEach(b=>b.onclick=()=>{toggleSaved(b.dataset.unsave);renderProgress()});
+}
+const quiz=[{q:"What is 8 × 7?",o:["54","56","64"],a:1,e:"8 multiplied by 7 equals 56."},{q:"Which one is a living thing?",o:["A rock","A tree","A glass cup"],a:1,e:"A tree is a living organism."},{q:"Which word names a person?",o:["Teacher","Quickly","Blue"],a:0,e:"Teacher is a noun naming a person."}];
+function renderQuiz(){document.getElementById("quizQuestions").innerHTML=quiz.map((q,i)=>`<div class="question"><strong>${i+1}. ${q.q}</strong>${q.o.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" required>${o}</label>`).join("")}</div>`).join("")}
+document.getElementById("quizForm").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target);let score=0;const feedback=quiz.map((q,i)=>{const chosen=Number(fd.get("q"+i));const ok=chosen===q.a;if(ok)score++;return `<p>${ok?"✓":"✗"} ${q.e}</p>`}).join("");const pct=Math.round(score/quiz.length*100);state.quizScores.push({score:pct,date:new Date().toISOString()});save();document.getElementById("quizResult").innerHTML=`<div class="panel"><h3>${tr("score")}: ${score}/${quiz.length} (${pct}%)</h3>${feedback}</div>`;});
+document.getElementById("search").addEventListener("input",renderLearn);
+document.getElementById("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="malawi-study-hub-progress.json";a.click();URL.revokeObjectURL(url)});
+function applyLanguage(){
+ const map={navHome:"home",navLearn:"learn",navPractice:"practice",navProgress:"progress",navAbout:"about",eyebrow:"eyebrow",heroTitle:"hero",heroSub:"sub",welcome:"welcome",deviceSave:"device",overallLabel:"activity",statLessons:"lessons",statQuizzes:"quizzes",statSavedLabel:"saved",choosePath:"path",learnHeading:"learnHead",levelLabel:"level",searchLabel:"search",materialsHeading:"materials",practiceHeading:"practiceHead",practiceIntro:"practiceIntro",submitQuiz:"submit",progressHeading:"progressHead",completedHeading:"completedHead",savedHeading:"savedHead",aboutHeading:"aboutHead",aboutMission:"mission",aboutScope:"scope",aboutNotice:"notice",prototypeStatus:"contentStatus",statusText:"status",exportBtn:"export"};
+ for(const [id,key] of Object.entries(map)){const el=document.getElementById(id);if(el){if(id==="levelLabel"||id==="searchLabel")el.innerHTML="<strong>"+tr(key)+"</strong>";else el.textContent=tr(key)}}
+ document.getElementById("langBtn").textContent=language==="en"?"Chichewa":"English";
+ document.querySelectorAll(".nav button").forEach(b=>{const key={navHome:"home",navLearn:"learn",navPractice:"practice",navProgress:"progress",navAbout:"about"}[b.id];b.textContent=tr(key)});
+ renderLearn();renderQuiz();renderProgress();updateStats();
+}
+document.getElementById("langBtn").addEventListener("click",()=>{language=language==="en"?"ny":"en";applyLanguage()});
+renderLearn();renderQuiz();renderProgress();updateStats();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script>
+</body></html>
